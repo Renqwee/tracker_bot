@@ -1,0 +1,10 @@
+.venv
+venv
+__pycache__
+.git
+*.md
+
+# Secrets and data dumps must never be baked into the image; secrets are passed at runtime via env_file
+.env
+.env.*
+/tracker*.sql

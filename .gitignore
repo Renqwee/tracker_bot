@@ -1,0 +1,18 @@
+__pycache__/
+*.pyc
+.venv/
+venv/
+
+# Environment files hold secrets; only the template is tracked
+.env
+.env.*
+!.env.example
+
+# Local database dumps
+*.sql.bak
+/tracker_data_fresh.sql
+/tracker.sql
+
+# Local-only compose files
+/docker-compose.dev.yml
+/docker-compose.restore.yml

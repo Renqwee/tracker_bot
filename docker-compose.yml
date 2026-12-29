@@ -1,0 +1,20 @@
+services:
+  db:
+    image: postgres
+    environment: 
+      POSTGRES_USER: tracker
+      POSTGRES_PASSWORD: ${DB_PASSWORD}
+      POSTGRES_DB: tracker
+    volumes:
+      - pgdata:/var/lib/postgresql
+      - ./db/schema.sql:/docker-entrypoint-initdb.d/01_schema.sql:ro
+
+  app:
+    build: ./
+    depends_on:
+      - db
+    env_file:
+      - .env
+
+volumes:
+  pgdata:
